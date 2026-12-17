@@ -1,0 +1,10 @@
+# Local checkouts used for research
+/references/
+
+# MyGo development and packaging
+/.mygo/
+/build/
+/agent-dashi
+
+# Local macOS files
+.DS_Store
