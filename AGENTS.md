@@ -3,8 +3,8 @@
 ## 从哪里开始
 
 - 先读需求和 `git status --short`，明确用户会看到哪些变化，以及怎样验证。
-- [main.go](main.go) 创建 MyGo 原生窗口，`welcome.view` 绘制欢迎页。[mygo.json](mygo.json) 管理应用名、包标识和版本。
-- [main_test.go](main_test.go) 用 MyGo 的无窗口测试器驱动同一个视图，验证用户操作，并输出浅色和深色预览。
+- [main.go](main.go) 创建 MyGo 原生窗口，`mainView` 暂时留空。界面、交互和图标待定。[mygo.json](mygo.json) 管理应用名、包标识和版本。
+- [main_test.go](main_test.go) 用 MyGo 的无窗口测试器验证启动行为，并输出浅色和深色预览。
 - `references/` 是本地学习资料。应用、测试和打包都应能在全新克隆中独立运行。
 
 ## 在 macOS 上运行
