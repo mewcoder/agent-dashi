@@ -1,0 +1,7 @@
+{
+  "name": "Agent大师",
+  "slug": "agent-dashi",
+  "identifier": "com.mewcoder.agent-dashi",
+  "version": "0.1.0",
+  "out": "build"
+}

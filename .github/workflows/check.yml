@@ -1,0 +1,37 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Check code and test the native UI
+        run: make check
+      - name: Save UI previews
+        uses: actions/upload-artifact@v7
+        with:
+          name: macos-ui
+          path: build/_artifacts/**/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Package the macOS app
+        run: make build
